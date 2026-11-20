@@ -137,6 +137,19 @@ main > .dither, .transition-band .dither { display: none; }
 .console-label { display: flex; align-items: center; gap: var(--space-1); color: var(--cyan-text); }
 .console-status { width: var(--space-1); height: var(--space-1); flex: none; background: var(--surf); }
 @media (max-width: 640px) { .dive-log__fields { grid-template-columns: 1fr; gap: var(--space-1); } }
+.specimen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+.specimen { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2); }
+.specimen svg { width: 64px; height: 64px; flex: none; image-rendering: pixelated; }
+.specimen > span { display: grid; gap: var(--space-1); }
+.specimen strong { color: var(--foam); }
+.specimen > span > span:last-child { color: var(--cyan-text); font: var(--text-xs) var(--font-ui); }
+.journey { margin-top: var(--space-3); }
+.journey__route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.journey__route li { display: grid; align-content: start; gap: var(--space-1); padding-top: var(--space-2); border-top: var(--px) solid var(--surf); position: relative; }
+.journey__route li::before { content: ""; position: absolute; top: calc(-1 * var(--space-1)); left: 0; width: var(--space-1); height: var(--space-1); background: var(--cyan-text); }
+.journey__route li span { color: var(--brine); font: var(--text-xs) var(--font-ui); }
+@media (max-width: 960px) { .specimen-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .journey__route { grid-template-columns: 1fr; gap: 0; } .journey__route li { padding: 0 0 var(--space-2) var(--space-2); border-top: 0; border-left: var(--px) solid var(--surf); } .journey__route li::before { top: 0; left: calc(-1 * var(--space-1)); } }
 .currently-exploring .label-mono { color: var(--cyan-text); }
 .currently-exploring p { margin: var(--space-1) 0 0; }
 .boat.departing { animation: boat-departure 1.5s steps(8) forwards; }
