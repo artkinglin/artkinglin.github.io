@@ -144,8 +144,8 @@ main > .dither, .transition-band .dither { display: none; }
 .specimen strong { color: var(--foam); }
 .specimen > span > span:last-child { color: var(--cyan-text); font: var(--text-xs) var(--font-ui); }
 .journey { margin-top: var(--space-3); }
-.journey__route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-3) 0 0; }
-.journey__route li { display: grid; align-content: start; gap: var(--space-1); padding-top: var(--space-2); border-top: var(--px) solid var(--surf); position: relative; }
+.journey__route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.journey__route li { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-2) var(--space-2) 0 0; border-top: var(--px) solid var(--surf); position: relative; }
 .journey__route li::before { content: ""; position: absolute; top: calc(-1 * var(--space-1)); left: 0; width: var(--space-1); height: var(--space-1); background: var(--cyan-text); }
 .journey__route li span { color: var(--brine); font: var(--text-xs) var(--font-ui); }
 @media (max-width: 960px) { .specimen-grid { grid-template-columns: 1fr; } }
@@ -155,6 +155,7 @@ main > .dither, .transition-band .dither { display: none; }
 .shallows-kelp { position: absolute; bottom: 0; left: 0; width: 96px; opacity: .6; }
 @keyframes shallows-swim { to { transform: translateX(calc(-1 * var(--space-6))); } }
 .zone--shallows > .inner { z-index: 2; }
+#medical-ai, #cubesat, #backend-experience { scroll-margin-top: var(--space-12); }
 @media (max-width: 640px) { .shallows-school { right: 0; opacity: .35; } .shallows-kelp { opacity: .35; } }
 .currently-exploring .label-mono { color: var(--cyan-text); }
 .currently-exploring p { margin: var(--space-1) 0 0; }
