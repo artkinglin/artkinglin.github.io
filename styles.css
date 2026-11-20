@@ -150,6 +150,12 @@ main > .dither, .transition-band .dither { display: none; }
 .journey__route li span { color: var(--brine); font: var(--text-xs) var(--font-ui); }
 @media (max-width: 960px) { .specimen-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .journey__route { grid-template-columns: 1fr; gap: 0; } .journey__route li { padding: 0 0 var(--space-2) var(--space-2); border-top: 0; border-left: var(--px) solid var(--surf); } .journey__route li::before { top: 0; left: calc(-1 * var(--space-1)); } }
+.shallows-life { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.shallows-school { position: absolute; right: var(--space-2); top: var(--space-12); width: 96px; opacity: .6; animation: shallows-swim 12s steps(12) infinite alternate; }
+.shallows-kelp { position: absolute; bottom: 0; left: 0; width: 96px; opacity: .6; }
+@keyframes shallows-swim { to { transform: translateX(calc(-1 * var(--space-6))); } }
+.zone--shallows > .inner { z-index: 2; }
+@media (max-width: 640px) { .shallows-school { right: 0; opacity: .35; } .shallows-kelp { opacity: .35; } }
 .currently-exploring .label-mono { color: var(--cyan-text); }
 .currently-exploring p { margin: var(--space-1) 0 0; }
 .boat.departing { animation: boat-departure 1.5s steps(8) forwards; }
