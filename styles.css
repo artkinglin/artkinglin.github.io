@@ -129,6 +129,14 @@ main > .dither, .transition-band .dither { display: none; }
 .depth-milestone:hover span, .depth-milestone:focus-visible span { display: block; }
 .depth-meter__marker { pointer-events: none; }
 .currently-exploring { max-width: 760px; margin-top: var(--space-3); }
+
+/* The shallows introduce the diver as a field log. */
+.dive-log__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0; padding: var(--space-2) 0; border-top: var(--px) solid var(--border-dim); border-bottom: var(--px) solid var(--border-dim); }
+.dive-log__fields dt { color: var(--cyan-text); font: var(--text-xs) var(--font-ui); letter-spacing: .1em; }
+.dive-log__fields dd { margin: 0; color: var(--foam); font: var(--text-ui) var(--font-ui); }
+.console-label { display: flex; align-items: center; gap: var(--space-1); color: var(--cyan-text); }
+.console-status { width: var(--space-1); height: var(--space-1); flex: none; background: var(--surf); }
+@media (max-width: 640px) { .dive-log__fields { grid-template-columns: 1fr; gap: var(--space-1); } }
 .currently-exploring .label-mono { color: var(--cyan-text); }
 .currently-exploring p { margin: var(--space-1) 0 0; }
 .boat.departing { animation: boat-departure 1.5s steps(8) forwards; }
