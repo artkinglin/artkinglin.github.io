@@ -18,6 +18,10 @@
   const marker = meter.querySelector('[data-depth-marker]');
   const track = meter.querySelector('.depth-meter__track');
   const notice = document.querySelector('[data-tier-notice]');
+  const depthAnchors = [...document.querySelectorAll('[data-depth]')]
+    .map(element => ({ element, depth: Number(element.dataset.depth) }))
+    .filter(anchor => Number.isFinite(anchor.depth))
+    .sort((a, b) => a.depth - b.depth);
   const milestones = tiers.slice(1).map(tier => {
     const tick = document.createElement('a');
     tick.className = 'depth-milestone';
@@ -33,16 +37,31 @@
     return tick;
   });
   let ticking = false, current = null, initialized = false;
+  function depthAt(scrollY) {
+    if (depthAnchors.length < 2) {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return maxScroll ? Math.max(0, Math.min(scrollY / maxScroll, 1)) * 1000 : 0;
+    }
+    const anchors = depthAnchors.map(anchor => ({
+      depth: anchor.depth,
+      top: anchor.element.getBoundingClientRect().top + scrollY
+    }));
+    if (scrollY <= anchors[0].top) return anchors[0].depth;
+    for (let i = 1; i < anchors.length; i++) {
+      const previous = anchors[i - 1], next = anchors[i];
+      if (scrollY <= next.top) {
+        const span = Math.max(1, next.top - previous.top);
+        const progress = Math.max(0, Math.min(1, (scrollY - previous.top) / span));
+        return previous.depth + (next.depth - previous.depth) * progress;
+      }
+    }
+    return anchors[anchors.length - 1].depth;
+  }
   function update() {
     ticking = false;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = maxScroll ? Math.max(0, Math.min(window.scrollY / maxScroll, 1)) : 0;
-    const depth = progress * 1000;
-    document.documentElement.style.setProperty('--fish-darkness', (progress * 100) + '%');
-    document.documentElement.style.setProperty('--parallax-fish', Math.round(progress * 48 / 4) * 4 + 'px');
+    const depth = Math.max(0, Math.min(1000, depthAt(window.scrollY)));
+    const progress = depth / 1000;
     document.documentElement.style.setProperty('--parallax-rays', Math.round(progress * 32 / 4) * 4 + 'px');
-    const hero = document.querySelector('#surface');
-    document.documentElement.style.setProperty('--water-screen-top', Math.max(0, Math.min(window.innerHeight, hero.offsetHeight * 0.62 - window.scrollY)) + 'px');
     let index = 0;
     while (index < tiers.length - 1 && depth >= tiers[index + 1].depth) index++;
     const tier = tiers[index], following = tiers[index + 1];

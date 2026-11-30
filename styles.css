@@ -28,7 +28,6 @@ section { scroll-margin-top: var(--space-12); }
 .hero-title .subtitle { color: var(--water-4); font-size: clamp(1.2rem, 2.5vw, 1.75rem); letter-spacing: .22em; }
 .hero-tag { display: inline-block; margin-top: var(--space-2); padding: var(--space-1) var(--space-2); color: var(--foam); font-size: .9rem; }
 .hero-water { position: absolute; inset: 62% 0 auto; height: 12px; background: var(--water-3); clip-path: polygon(0 40%, 12% 40%, 12% 70%, 25% 70%, 25% 30%, 39% 30%, 39% 70%, 53% 70%, 53% 40%, 70% 40%, 70% 10%, 83% 10%, 83% 50%, 100% 50%, 100% 100%, 0 100%); overflow: visible; }
-.hero-water .boat { position: fixed; }
 .boat { position: absolute !important; width: 104px; left: 25%; bottom: 8px; }
 .hero-krill { position: absolute; width: 32px; top: 50px; left: 72%; }
 .hero-actions { position: absolute; z-index: 3; bottom: var(--space-3); left: 50%; transform: translateX(-50%); width: min(610px, calc(100% - 96px)); text-align: left; }
@@ -64,28 +63,6 @@ section { scroll-margin-top: var(--space-12); }
 .depth-milestone { position: absolute; right: 0; width: var(--space-2); height: var(--px); background: var(--brine); transform: translateY(-50%); }
 .depth-milestone.is-active { width: var(--space-3); height: var(--space-1); background: var(--cyan-text); box-shadow: var(--shadow-hard); }
 .depth-meter__marker { z-index: 1; }
-/* A quiet, non-interactive layer of ocean life stays behind the content. */
-.ocean-life { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-.bubble-stream, .fish-school { position: absolute; inset: 0; }
-.bubble-stream i { position: absolute; bottom: calc(-1 * var(--space-1)); width: var(--space-1); height: var(--space-1); border: 2px solid var(--cyan-text); opacity: .48; animation: bubble-up 12s steps(80) infinite; }
-.bubble-stream i:nth-child(1) { left: 3%; animation-delay: -1s; }
-.bubble-stream i:nth-child(2) { left: 12%; animation-delay: -8s; }
-.bubble-stream i:nth-child(3) { left: 21%; animation-delay: -4s; }
-.bubble-stream i:nth-child(4) { left: 29%; animation-delay: -10s; }
-.bubble-stream i:nth-child(5) { left: 38%; animation-delay: -6s; }
-.bubble-stream i:nth-child(6) { left: 46%; animation-delay: -2s; }
-.bubble-stream i:nth-child(7) { left: 55%; animation-delay: -9s; }
-.bubble-stream i:nth-child(8) { left: 63%; animation-delay: -5s; }
-.bubble-stream i:nth-child(9) { left: 71%; animation-delay: -11s; }
-.bubble-stream i:nth-child(10) { left: 79%; animation-delay: -3s; }
-.bubble-stream i:nth-child(11) { left: 87%; animation-delay: -7s; }
-.bubble-stream i:nth-child(12) { left: 95%; animation-delay: -1.5s; }
-@keyframes bubble-up { from { transform: translateY(0); } to { transform: translateY(calc(-100vh - var(--space-2))); } }
-.fish { position: absolute; left: -32px; width: 24px; height: 12px; fill: var(--angler); opacity: .85; shape-rendering: crispEdges; animation: fish-cross 28s steps(160) infinite; }
-.fish rect { fill: var(--water-7); }
-.fish-one { top: 18%; animation-delay: -3s; }.fish-two { top: 23%; animation-delay: -5s; }.fish-three { top: 28%; animation-delay: -7s; }.fish-four { top: 34%; animation-delay: -4s; }.fish-five { top: 39%; animation-delay: -6s; }.fish-six { top: 45%; animation-delay: -8s; }.fish-seven { top: 50%; animation-delay: -5.5s; }
-@keyframes fish-cross { to { transform: translateX(calc(100vw + 64px)); } }
-@media (prefers-reduced-motion: reduce) { .ocean-life { display: none; } }
 
 /* Portfolio and descent refinements */
 .milestone-strip { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--water-1); color: var(--water-7); font: var(--text-ui) var(--font-ui); }
@@ -94,21 +71,19 @@ section { scroll-margin-top: var(--space-12); }
 .project-more { margin-top: var(--space-3); }
 .contact-list a { color: var(--cyan-text); overflow-wrap: anywhere; }
 .tier-explanation { position: fixed; right: var(--space-2); bottom: var(--space-1); z-index: 50; background: var(--panel); padding: 0 var(--space-1); color: var(--foam); }
-.ocean-life { clip-path: inset(var(--water-screen-top, 62vh) 0 0 0); }
-.fish { fill: color-mix(in srgb, var(--angler), black var(--fish-darkness, 0%)); opacity: .9; }
 @media (max-width: 640px) { .featured-project { display: flex; }.featured-project .project-art { border-right: 0; border-bottom: var(--px) solid var(--border-dim); }.tier-explanation { display: none; } }
 
 .hero-actions .btn-small, .explore summary { background: var(--panel); }
 .explore summary { display: inline-block; padding: var(--space-1); }
-/* Continuous descent: each zone begins where the previous one ends. */
-.hero.zone--sky { background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-horizon) 62%, var(--water-0) 62%, var(--water-0) 100%); }
-.milestone-strip { background: linear-gradient(to bottom, var(--water-0), var(--water-1)); }
-main > .dither, .transition-band .dither { display: none; }
-.zone--shallows { background: linear-gradient(to bottom, var(--water-1), var(--water-2), var(--water-3)); }
-.zone--twilight { background: linear-gradient(to bottom, var(--water-3), var(--water-4)); }
-.transition-band { height: var(--space-6); padding: 0; background: linear-gradient(to bottom, var(--water-4), var(--water-5)); }
-.zone--midnight { background: linear-gradient(to bottom, var(--water-5), var(--water-6)); }
-.transition-band.deep { background: linear-gradient(to bottom, var(--water-6), var(--water-7)); }
+/* Water changes in crisp bands, with dither marking each descent. */
+.hero.zone--sky { background: linear-gradient(to bottom, var(--sky-top) 0 20%, var(--sky-horizon) 20% 62%, var(--water-0) 62% 100%); }
+.milestone-strip { background: var(--water-1); }
+.zone--shallows { background: var(--water-2); }
+.zone--twilight { background: var(--water-3); }
+.transition-band { height: auto; padding: 0; background: transparent; }
+.transition-band .dither:last-child { transform: none; }
+.zone--midnight { background: var(--water-5); }
+.transition-band.deep { background: transparent; }
 .zone--seabed { background: var(--water-7); }
 
 /* Small stepped waves break the surface around the boat. */
@@ -161,11 +136,10 @@ main > .dither, .transition-band .dither { display: none; }
 .currently-exploring p { margin: var(--space-1) 0 0; }
 .boat.departing { animation: boat-departure 1.5s steps(8) forwards; }
 @keyframes boat-departure { to { transform: translateY(calc(-1 * var(--space-8))); opacity: 0; } }
-.fish-school { transform: translateY(var(--parallax-fish, 0px)); }
 .rays { transform: translateY(var(--parallax-rays, 0px)); }
 .awaiting-reveal { opacity: 0; }
 .awaiting-reveal.is-revealed { opacity: 1; transition: opacity .6s steps(4); }
 .save-heading { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); }
 .save-heading h2 { margin: 0; }
 .save-icon { width: var(--space-4); height: var(--space-4); flex: none; }
-@media (prefers-reduced-motion: reduce) { .fish-school, .rays { transform: none; } .awaiting-reveal { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rays { transform: none; } .awaiting-reveal { opacity: 1; } }
