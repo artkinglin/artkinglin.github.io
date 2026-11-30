@@ -61,6 +61,11 @@
     ticking = false;
     const depth = Math.max(0, Math.min(1000, depthAt(window.scrollY)));
     const progress = depth / 1000;
+    const hero = document.querySelector('#surface');
+    const heroWaterline = hero.getBoundingClientRect().top + window.scrollY + hero.offsetHeight * 0.62;
+    document.documentElement.style.setProperty('--water-screen-top', Math.max(0, Math.min(window.innerHeight, heroWaterline - window.scrollY)) + 'px');
+    document.documentElement.style.setProperty('--water-drift', -Math.round(window.scrollY * 0.25 / 4) * 4 + 'px');
+    document.documentElement.style.setProperty('--water-drift-far', -Math.round(window.scrollY * 0.15 / 4) * 4 + 'px');
     document.documentElement.style.setProperty('--parallax-rays', Math.round(progress * 32 / 4) * 4 + 'px');
     let index = 0;
     while (index < tiers.length - 1 && depth >= tiers[index + 1].depth) index++;
